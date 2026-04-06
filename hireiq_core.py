@@ -1,5 +1,3 @@
-
-import os
 import re
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
@@ -33,7 +31,7 @@ def parse_cv(cv_text):
     prompt = PromptTemplate(
         input_variables=["cv_text"],
         template="""
-        You are an expert HR assistant. Extract the following from this CV:
+        You are an expert HR assistant. Extract info from this CV:
         {cv_text}
         Extract and return in this exact format:
         NAME: [candidate name]
@@ -42,7 +40,7 @@ def parse_cv(cv_text):
         EXPERIENCE_YEARS: [number of years]
         EDUCATION: [highest degree]
         PREVIOUS_ROLES: [previous job titles]
-        SUMMARY: [2 line summary of candidate]
+        SUMMARY: [2 line summary]
         """
     )
     chain = prompt | llm
@@ -53,18 +51,16 @@ def score_candidate(cv_parsed, jd_parsed):
     prompt = PromptTemplate(
         input_variables=["cv_data", "jd_data"],
         template="""
-        You are a senior recruiter. Compare this candidate to the job.
-        JOB REQUIREMENTS:
-        {jd_data}
-        CANDIDATE PROFILE:
-        {cv_data}
-        Provide evaluation in this exact format:
+        You are a senior recruiter. Compare candidate to job.
+        JOB REQUIREMENTS: {jd_data}
+        CANDIDATE PROFILE: {cv_data}
+        Return in this exact format:
         MATCH_SCORE: [score out of 100]
-        MATCHING_SKILLS: [skills that match]
-        MISSING_SKILLS: [required skills candidate lacks]
+        MATCHING_SKILLS: [matching skills]
+        MISSING_SKILLS: [missing skills]
         EXPERIENCE_FIT: [Good/Average/Poor]
         RECOMMENDATION: [Shortlist/Maybe/Reject]
-        REASON: [2-3 lines explaining the decision]
+        REASON: [2-3 lines]
         """
     )
     chain = prompt | llm
@@ -75,15 +71,14 @@ def generate_email(candidate_name, job_title, recommendation, reason):
     prompt = PromptTemplate(
         input_variables=["name", "job", "recommendation", "reason"],
         template="""
-        Write a professional HR email for this candidate:
-        Candidate Name: {name}
-        Job Title: {job}
+        Write a professional HR email:
+        Candidate: {name}
+        Job: {job}
         Decision: {recommendation}
         Reason: {reason}
-        If decision is Shortlist: warmly invite them for interview
-        If decision is Maybe: ask for more information
-        If decision is Reject: politely decline with encouragement
-        Write only the email body. Keep it short and professional.
+        Shortlist = invite for interview
+        Maybe = ask for more info
+        Reject = politely decline
         Sign off as: HireIQ Recruitment Team
         """
     )
@@ -97,11 +92,8 @@ def generate_email(candidate_name, job_title, recommendation, reason):
     return result.content
 
 def extract_score(text):
-    import re
     patterns = [
         r"MATCH_SCORE:\s*(\d+)",
-        r"Match Score:\s*(\d+)",
-        r"Score:\s*(\d+)",
         r"(\d+)\s*/\s*100",
     ]
     for pattern in patterns:
@@ -113,25 +105,16 @@ def extract_score(text):
     return 0
 
 def extract_recommendation(text):
-    import re
-    patterns = [
-        r"RECOMMENDATION:\s*(\w+)",
-        r"Recommendation:\s*(\w+)",
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match:
-            rec = match.group(1).strip()
-            if rec.lower() in ["shortlist", "shortlisted", "yes", "hire"]:
-                return "Shortlist"
-            elif rec.lower() in ["reject", "rejected", "no"]:
-                return "Reject"
-            elif rec.lower() in ["maybe", "consider", "possible"]:
-                return "Maybe"
+    match = re.search(r"RECOMMENDATION:\s*(\w+)", text, re.IGNORECASE)
+    if match:
+        rec = match.group(1).strip().lower()
+        if rec in ["shortlist", "shortlisted", "yes", "hire"]:
+            return "Shortlist"
+        elif rec in ["reject", "rejected", "no"]:
+            return "Reject"
     return "Maybe"
 
 def extract_reason(text):
-    import re
     match = re.search(r"REASON:\s*(.+?)(?=\n[A-Z_]+:|$)", text, re.DOTALL)
     if match:
         return match.group(1).strip()

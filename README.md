@@ -1,49 +1,49 @@
 # 🤖 HireIQ — AI Recruitment Assistant
 
-An intelligent recruitment automation system powered by LangChain and Groq.
+> Smarter Hiring. Faster Decisions. Better Candidates.
 
-## 🚀 Features
-- 📋 **JD Parser** — Extracts key requirements from job descriptions
-- 👤 **CV Parser** — Analyzes candidate resumes automatically  
-- 🎯 **Smart Scoring** — Ranks candidates by match percentage
-- 📧 **Email Generator** — Creates personalized emails for each candidate
-- 🖥️ **Beautiful UI** — Clean beige and brown themed interface
+## 🚀 Live Demo
+👉 [Click here to try HireIQ](https://github.com/Devanshi-navi/HireIQ)
+
+## ✨ Features
+- 📋 Auto Job Description Parser
+- 👤 CV/Resume Analyzer
+- 🎯 Smart Candidate Scoring & Ranking
+- 📧 Personalized Email Generator
+- 🖥️ Beautiful Web UI (Beige & Brown theme)
 
 ## 🛠️ Tech Stack
 | Tool | Purpose |
-|------|---------|
-| Groq API | Free LLM (Llama 3.3) |
-| LangChain | Agent framework |
-| Gradio | Web UI |
-| Python | Core language |
+|------|--------|
+| Groq API (Free) | LLM Engine (Llama 3.3) |
+| LangChain | AI Agent Framework |
+| Gradio | Web Interface |
+| Python | Core Language |
 
 ## ⚡ Quick Start
 
-### 1. Install dependencies
-```bash
+### 1. Install
 pip install langchain-core langchain-groq gradio PyPDF2
-```
 
 ### 2. Get free Groq API key
 👉 https://console.groq.com
 
-### 3. Run the app
-```bash
+### 3. Add your key in hireiq_core.py
+GROQ_API_KEY = 'your_key_here'
+
+### 4. Run
 python app.py
-```
 
-## 📸 Demo
-> Paste Job Description + Candidate CVs → Get instant rankings + personalized emails!
+## 🎯 How It Works
+1. Paste Job Description
+2. Paste Candidate CVs separated by ---
+3. AI Analyzes and Scores Each Candidate
+4. Rankings with Detailed Analysis
+5. Click Generate Emails and Done!
 
-## 🔧 How It Works
-1. HR pastes a Job Description
-2. HR pastes multiple Candidate CVs separated by ---
-3. AI analyzes and scores each candidate
-4. Rankings appear with detailed analysis
-5. Click Generate Emails → Personalized emails ready!
-
-## 👨‍💻 Built By
-Built as an AI portfolio project targeting Netherlands tech companies.
+## 👩‍💻 Author
+Devanshi — AI Developer
+GitHub: https://github.com/Devanshi-navi
 
 ## 📄 License
-MIT License
+MIT License — Free to use!
